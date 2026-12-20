@@ -7,7 +7,7 @@ let API = window.BL_API || '/api';
 // Works on ANY port: first try the same server the page came from (/api/health); if that is not the BloodLink backend
 // (page opened as a file, or from Live Server on another port) fall back to http://localhost:5000/api
 const apiReady = window.BL_API ? Promise.resolve() : (async () => {
-  const fallback = 'http://localhost:5000/api';
+  const fallback = 'https://bloodlink-production-b67799d0.up.railway.app';
   if (location.protocol === 'file:') { API = fallback; return; }
   try {
     const r = await fetch('/api/health', { cache: 'no-store' });
