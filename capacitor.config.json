@@ -1,0 +1,9 @@
+{
+  "appId": "com.zta.bloodlink",
+  "appName": "ZTA BloodLink",
+  "webDir": "frontend",
+  "server": {
+    "url": "http://192.168.0.196:5001",
+    "cleartext": true
+  }
+}

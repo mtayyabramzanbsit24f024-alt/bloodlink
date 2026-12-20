@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#d90429">
+<meta name="description" content="ZTA BloodLink — donate blood, request blood and connect with verified donors. Together for a healthier tomorrow.">
+<title>ZTA BloodLink — Donate Blood, Save Lives</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="page-progress" id="pageProgress"></div>
+<div class="nav-wrap">
+  <nav class="nav">
+    <button class="back-btn hidden" id="navBack" onclick="goBack()" aria-label="Go back" title="Back">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    </button>
+    <div class="logo" onclick="showView('landing')">
+      <img src="img/logo.png" alt="ZTA BloodLink" class="logo-img">
+      <span class="logo-text"><b>ZTA</b> BloodLink<small>Donate · Save lives</small></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a onclick="showView('landing')">Home</a>
+      <a onclick="scrollToSec('how')">How it works</a>
+      <a onclick="scrollToSec('features')">Features</a>
+      <a onclick="scrollToSec('faq')">FAQs</a>
+    </div>
+    <div class="nav-actions" id="navActions"></div>
+  </nav>
+</div>
+
+<main>
+  <section id="view-landing" class="view active"></section>
+  <section id="view-auth" class="view"></section>
+  <section id="view-donor" class="view"></section>
+  <section id="view-recipient" class="view"></section>
+  <section id="view-admin" class="view"></section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()">
+  <div class="m-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="m-head"><h3 id="modalTitle">Details</h3><button class="m-close" onclick="closeModal()" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="m-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/donor.js"></script>
+<script src="js/recipient.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
