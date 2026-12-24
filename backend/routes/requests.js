@@ -1,8 +1,8 @@
 const router = require('express').Router();
 const { getPool } = require('../db');
+const { clean, isBloodGroup, isDate, isPhone, isEmail, isStrongPassword, clampInt } = require('../utils/validate');
 const { auth } = require('../middleware/auth');
 const { fail, hashChainLog, notify, notifyAdmins, addHistory, nextRequestCode } = require('../utils/helpers');
-const isBloodGroup = (v) => ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].includes(v);
 
 router.post('/', auth(['recipient']), async (req, res) => {
   try {
